@@ -1,0 +1,48 @@
+# Perfiles de descarga y compatibilidad para remux (sin recodificar).
+# Puedes sobrescribir cualquiera pasando `--config ruta/al/archivo.toml`.
+
+default_profile = "resolve_win"
+
+[profiles.resolve_win]
+description = "Máxima calidad original compatible con DaVinci Resolve en Windows (evita AVI, DRC y Opus en MKV)."
+containers = ["mp4", "mov", "mkv"]
+preferred_video_codecs = []
+preferred_audio_codecs = ["aac", "flac", "pcm", "alac", "mp3", "ac3", "eac3", "vorbis", "opus"]
+allow_opus = true
+allow_opus_in_mkv = false
+avoid_drc = true
+original_audio = "strict"
+audio_only = false
+
+[profiles.resolve_h264]
+description = "Prioriza H.264/HEVC + AAC en MP4/MOV para máxima fluidez en DaVinci Resolve Free (Windows)."
+containers = ["mp4", "mov"]
+preferred_video_codecs = ["h264", "hevc", "prores", "vp9", "av1"]
+preferred_audio_codecs = ["aac", "mp3", "ac3", "eac3", "pcm", "alac"]
+allow_opus = false
+allow_opus_in_mkv = false
+avoid_drc = true
+original_audio = "strict"
+audio_only = false
+
+[profiles.original]
+description = "Archivo fiel: mejor calidad original disponible sin restricciones de Resolve."
+containers = ["mkv", "mp4", "webm", "mov"]
+preferred_video_codecs = []
+preferred_audio_codecs = []
+allow_opus = true
+allow_opus_in_mkv = true
+avoid_drc = true
+original_audio = "prefer"
+audio_only = false
+
+[profiles.audio]
+description = "Solo la mejor pista de audio original disponible."
+containers = ["m4a", "opus", "flac", "mkv"]
+preferred_video_codecs = []
+preferred_audio_codecs = ["aac", "flac", "alac", "opus", "vorbis", "mp3"]
+allow_opus = true
+allow_opus_in_mkv = true
+avoid_drc = true
+original_audio = "prefer"
+audio_only = true

@@ -1,0 +1,5 @@
+# Pega una URL por línea (videos o playlists).
+# Las líneas vacías y las que empiezan con # se ignoran.
+#
+# Ejemplo:
+https://www.youtube.com/watch?v=QQPUbpiKQAQ
